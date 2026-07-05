@@ -1,0 +1,44 @@
+/**
+ * 设计 token —— "数字公文"视觉系统的唯一取色处。
+ *
+ * 定位：钢笔墨水（--ink 系）写在冷纸白（--paper）上，
+ * 印泥红（--seal）只在少数"盖章时刻"出现：必填星号、驳回、品牌嵌片、错误。
+ * 交互色不用通用蓝，而用墨水家族的墨青（--action）。
+ */
+:root {
+  /* 色板 */
+  --ink: #1e2c4f;
+  --ink-soft: #45536f;
+  --paper: #f6f7f5;
+  --tile: #ffffff;
+  --action: #2c4a8a;
+  --action-hover: #22396b;
+  --seal: #c03a2b;
+  --stone: #7a8494;
+  --line: #dfe3e8;
+  --line-strong: #c6ccd6;
+
+  /* 品类嵌角色（表单中心 tessera 卡的切角） */
+  --cat-credit: #3a5bc7;
+  --cat-finance: #b7791f;
+  --cat-admin: #0e7c7b;
+  --cat-default: #7a8494;
+
+  /* 章戳三色（我的申请 / 待我审批的状态） */
+  --stamp-green: #2f6b4f;
+  --stamp-amber: #9a6b15;
+  --stamp-red: #c03a2b;
+
+  /* 字体：宋体只给大标题和品牌字（公文气质），正文系统黑体，数据一律等宽 */
+  --font-display: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif;
+  --font-body:
+    -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* 几何 */
+  --radius: 8px;
+  --radius-sm: 5px;
+  --shadow-tile: 0 1px 2px rgba(30, 44, 79, 0.05), 0 4px 14px rgba(30, 44, 79, 0.06);
+  --shadow-tile-hover: 0 2px 4px rgba(30, 44, 79, 0.08), 0 12px 28px rgba(30, 44, 79, 0.14);
+  --content-width: 1080px;
+}

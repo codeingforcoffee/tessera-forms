@@ -1,0 +1,207 @@
+/**
+ * 全局基础样式：元素默认值 + 少量跨页面复用类（.page/.stamp/.data-table/.banner-degraded）。
+ * 页面独有的样式留在各自 SFC 的 scoped 块里，取色一律走 var(--*)。
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+a {
+  color: var(--action);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--action-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+/* 表单控件 */
+label {
+  display: block;
+  margin: 14px 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 10px;
+  margin-top: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--ink);
+  background: var(--tile);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--action);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(44, 74, 138, 0.14);
+}
+
+input:disabled {
+  background: var(--paper);
+  color: var(--stone);
+}
+
+input[type='number'] {
+  font-family: var(--font-mono);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button[type='submit'],
+.btn-primary {
+  padding: 9px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: #fff;
+}
+
+button[type='submit']:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background: var(--action-hover);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--action);
+  padding: 0;
+}
+
+/* 卡片 */
+.page {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+/* 数据类文本：金额、单号、日期、版本号 */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  color: var(--seal);
+}
+
+/* 章戳：状态的视觉母语。双圈 = border + outline，轻微逆时针像手盖的章 */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  padding: 1px 8px;
+  border: 1.5px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 3px;
+  transform: rotate(-1.5deg);
+  white-space: nowrap;
+}
+
+.stamp-green {
+  color: var(--stamp-green);
+}
+
+.stamp-amber {
+  color: var(--stamp-amber);
+}
+
+.stamp-red {
+  color: var(--stamp-red);
+}
+
+/* 列表页共用表格 */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.data-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 降级横幅："回执联"式提示条 */
+.banner-degraded {
+  padding: 10px 14px;
+  border: 1px dashed var(--stamp-amber);
+  border-radius: var(--radius-sm);
+  background: rgba(154, 107, 21, 0.06);
+  color: var(--stamp-amber);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: var(--stone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
